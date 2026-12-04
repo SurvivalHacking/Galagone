@@ -1,4 +1,4 @@
-# Galagone Maker
+# PREPARA aka Galagone Maker
 
 Uno strumento con finestra, uguale su **Windows**, **Mac** e **Linux**, che fa da solo la parte di *preparazione* del **GALAGONE**: prende le tue ROM MAME e i tuoi pacchetti Daphne e li trasforma nei file che servono al firmware.
 
