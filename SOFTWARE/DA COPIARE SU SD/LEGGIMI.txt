@@ -1,0 +1,17 @@
+DA COPIARE SU SD
+================
+
+Questa cartella la riempie prepara. Quando ha finito, copia TUTTO il suo
+contenuto (cartelle e file, non la cartella stessa) nella RADICE della
+microSD, formattata FAT32.
+
+Ci finiscono:
+  - le cartelle dei giochi che leggono la ROM dalla scheda (1944, ghouls,
+    outrun, neogeo, xevious, gyruss, dkong, ... una per gioco)
+  - i quattro laserdisc (dl, ace, dl2, cliff), se hai messo i pacchetti
+    Daphne in VIDEO\
+  - i giochi PC Engine (roms\) e NES (nes\), se li hai messi in ROMS\
+  - le copertine e gli sfondi dei menu (arcade\, neogeo\, chooser_*.scr,
+    mm_*.mgi ...)
+
+La copia la puo' fare anche la finestra di prepara (riga "microSD").

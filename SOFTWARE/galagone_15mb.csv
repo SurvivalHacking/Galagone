@@ -1,0 +1,9 @@
+# Name,          Type, SubType,  Offset,    Size,      Flags
+# ESP32-P4 - CABINATONE: 16 MB di flash usati, di cui 15 MB di APP.
+# Layout: nvs + APP 15 MB + coredump. Niente SPIFFS: il firmware del P4 non la
+# usa (i dati stanno tutti su microSD), quindi ogni byte va all'applicazione.
+#   0x010000 + 0xF00000 = 0xF10000   fine dell'app
+#   0xFF0000 + 0x010000 = 0x1000000  = 16 MB esatti
+nvs,              data, nvs,      0x9000,    0x5000,
+cabinatone_15m,   app,  factory,  0x10000,   0xF00000,
+coredump,         data, coredump, 0xFF0000,  0x10000,

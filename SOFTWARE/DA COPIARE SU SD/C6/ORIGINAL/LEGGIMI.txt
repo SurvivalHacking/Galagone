@@ -1,0 +1,8 @@
+Se si vuole riportare il modulo ESP32C6 con i firmware originale presente sul modulo ESP32P4 Guition (C-C6-slave_v2.3.2), copiare questo file firmware.bin, nella cartella C6 della SD e procedere all'aggiornamento mediante procedura nel menù delle impostazioni del galagone.
+
+! Se inserite il firmware originale, non funzionerà più il BT e il WIFI nel galagone.
+
+
+Per poter reinserire il firmware adatto per il galagone, dovete copiare il firmware.bin dalla repository e inserirlo nella SD manualmente nella cartella C6 ed eseguire la procedura nelle impostazioni del galagone.
+
+

@@ -1,0 +1,22 @@
+VIDEO - i pacchetti Daphne dei quattro laserdisc
+================================================
+
+Metti qui i pacchetti Daphne, coi nomi con cui li scarichi:
+
+  dl_ntsc.zip
+  Space Ace.zip
+  Dragon's Lair 2.zip
+  Cliff Hanger.zip
+
+e, sciolta (non dentro una zip), la ROM di Dragon's Lair 2:
+
+     dl2_319.bin      (64 KB, CRC32 E9453A1B)
+
+dl_ntsc.zip serve anche se non converti i video: da li' escono i suoni di
+Dragon's Lair (mossa giusta, sbagliata, gettone) e la mappa dei clip.
+
+Facoltativi: se manca un pacchetto, quel laserdisc non parte e basta.
+La conversione e' lunga e vuole circa 10 GB liberi. Durante il lavoro
+prepara scompatta qui i pacchetti (VIDEO\_pack_ace, _pack_dl2, _pack_cliff)
+e, finito ogni gioco, cancella da solo la sua cartella. Se ne trovi una
+rimasta, quel gioco si e' interrotto: rilancia prepara e riprende da li'.

@@ -1,0 +1,106 @@
+ROMS - le 82 zip MAME che servono
+=================================
+
+Una zip per gioco, col nome che ha in MAME. Non servono tutte: un gioco di
+cui manca la zip non viene rigenerato e, sul GALAGONE, non parte.
+
+  1942.zip
+  1943.zip
+  1944.zip
+  ace.zip
+  arkangc.zip
+  arknoid2.zip
+  batsugun.zip
+  blktiger.zip
+  boblbobl.zip
+  bombbee.zip
+  bombjack.zip
+  brubber.zip
+  cabal.zip
+  commando.zip
+  dkong.zip
+  dkong3.zip
+  dkongjrj.zip
+  dogyuun.zip
+  exerion.zip
+  fantasyu.zip
+  fantasy_samples.zip
+  frogger.zip
+  galaga.zip
+  galaga88.zip
+  galaxian.zip
+  gaplus.zip
+  gaplus_samples.zip
+  gberet.zip
+  ghouls.zip
+  gigasb.zip
+  gigasm2b.zip
+  gng.zip
+  goindol.zip
+  goldnaxe.zip
+  gyruss.zip
+  hyperspt.zip
+  hyprolym.zip
+  invaders.zip
+  ladybug.zip
+  mario.zip
+  mazinger.zip
+  mooncrst.zip
+  motorace.zip
+  mpatrol.zip
+  mspacman.zip
+  nibbler.zip
+  opwolf.zip
+  outrun.zip
+  pacman.zip
+  pang.zip
+  phoenix.zip
+  polepos.zip
+  popeye.zip
+  qbert.zip
+  raiden.zip
+  rbisland.zip
+  sbrkout.zip
+  scobra.zip
+  shinobi.zip
+  starwars.zip
+  strider.zip
+  supxevs.zip
+  tempest.zip
+  terracre.zip
+  timeplt.zip
+  toki.zip
+  viewpoin.zip
+  xevios.zip
+  xevious.zip
+
+NEO GEO (le due zip di sistema servono a TUTTI i giochi Neo Geo):
+
+  neogeo.zip
+  gngeo_data.zip
+  aof2.zip
+  blazstar.zip
+  mslug.zip
+  mslug2.zip
+  mslug3.zip
+  mslug3b6.zip
+  mslug4.zip
+  mslug5.zip
+  mslugx.zip
+  pbobblen.zip
+  sonicwi2.zip
+
+NOTE
+  - Xevious vuole DUE zip: xevious.zip E xevios.zip (il bootleg).
+  - Donkey Kong Jr e' il set giapponese: dkongjrj.zip.
+  - Metal Slug 3 vuole mslug3.zip E mslug3b6.zip.
+  - fantasy_samples.zip e gaplus_samples.zip sono i SAMPLES di MAME (la voce
+    di Fantasy, l'esplosione di Gaplus), non le ROM.
+  - Dragon's Lair, Space Ace, Dragon's Lair 2 e Cliff Hanger NON vanno qui:
+    vanno in VIDEO\ (vedi VIDEO\LEGGIMI.txt).
+
+CARTELLE FACOLTATIVE
+  PC ENGINE\   i tuoi giochi .pce (il nome del file = nome nel menu).
+               Il primo, o quello che si chiama R-Type, diventa anche il
+               gioco incorporato nel firmware.
+  NES\         i tuoi giochi .nes (il nome del file = nome nel menu).

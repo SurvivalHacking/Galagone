@@ -1,0 +1,171 @@
+============================================================
+GALAGONE - come rimettere insieme il progetto
+============================================================
+
+Questo pacchetto contiene TUTTO il codice, ma NON contiene le ROM dei giochi
+ne' i video dei laserdisc: quelli te li procuri tu, e li rigeneri con i
+convertitori che trovi in CONVERTITORI\.
+
+
+COSA TI SERVE
+-------------
+  - L'Arduino IDE 2.x col supporto ESP32 (Boards Manager -> "esp32" di
+    Espressif), versione 3.3.8. Questa e' l'unica cosa che devi installare tu.
+  - Python, Pillow e NumPy NON devi installarli: alla prima partenza
+    prepara.bat (o prepara.sh) si fa un Python tutto suo dentro questa
+    cartella. Serve solo la connessione a internet, la prima volta.
+  - ffmpeg serve ai quattro laserdisc e ai suoni di Dragon's Lair. Se non ce
+    l'hai, lo scarica la finestra di prepara col pulsante "Installa".
+
+
+COSA DEVI FARE
+--------------
+  1. Metti le tue ROM MAME in formato ZIP dentro     ROMS\
+     (una zip per gioco, col nome che ha in MAME). L'elenco preciso e' in
+     ROMS\LEGGIMI.txt.
+     UN CASO A PARTE: Xevious vuole DUE zip, xevious.zip E xevios.zip (il
+     bootleg). Lo sfondo del gioco nasce da due file che stanno solo nel
+     bootleg.
+
+  2. Metti i tuoi pacchetti Daphne dentro   VIDEO\   (solo se vuoi i
+     laserdisc). Servono questi quattro, coi nomi con cui li scarichi:
+        dl_ntsc.zip             ->  Dragon's Lair
+        Space Ace.zip           ->  Space Ace
+        Dragon's Lair 2.zip     ->  Dragon's Lair 2
+        Cliff Hanger.zip        ->  Cliff Hanger
+     e in VIDEO\ anche la ROM di Dragon's Lair 2:  dl2_319.bin
+     ATTENZIONE: la conversione dei video e' LUNGA (da pochi minuti a qualche
+     ora, dipende dal computer) e le servono circa 10 GB liberi. Si puo'
+     interrompere e riprendere: al giro dopo salta i clip gia' fatti.
+     Se non vuoi i laserdisc, lascia VIDEO\ vuota e salta il punto.
+
+  3. (facoltativo) I giochi PC Engine (.pce) mettili in  ROMS\PC ENGINE\
+     e quelli NES (.nes) in  ROMS\NES\ . Il nome del file e' il nome che
+     vedrai nel menu (per i NES senza le parti tra parentesi).
+     Per aggiungerne altri DOPO non serve rifare niente: copia i .pce nella
+     cartella  roms  della microSD e i .nes nella cartella  nes . Un NES
+     europeo va col nome che contiene "(Europe)", se no gira troppo veloce.
+
+  4. Lancia:      prepara.bat          (Windows, doppio clic)
+                  bash prepara.sh      (Mac e Linux, dal Terminale)
+     Si apre una finestra. Premi PRIMA "Prova": in pochi minuti fa girare
+     tutti i convertitori delle ROM dentro una copia (_PROVA, poi la
+     cancella), controlla ffmpeg, le zip dei laserdisc e lo spazio sul
+     disco, e converte un solo clip di Dragon's Lair. Il progetto e la SD
+     non li tocca. Se dice "PROVA SUPERATA", premi "Prepara".
+     Per rifare tutto TRANNE i laserdisc (ore di lavoro):
+                  prepara_senza_laserdisc.bat        (Windows, doppio clic)
+                  bash prepara_senza_laserdisc.sh    (Mac e Linux)
+
+  5. Copia il contenuto di  DA COPIARE SU SD\  nella RADICE della microSD
+     (formattata FAT32). Lo puo' fare anche la finestra di prepara, nella
+     riga "microSD". Il pulsante "Formatta" di quella riga la formatta in
+     FAT32 e basta, senza copiare (chiede conferma: CANCELLA TUTTO).
+     Prima di prepara quella cartella e' vuota: la riempie lui.
+
+  6. Apri  P4_C6_Programmer\P4_C6_Programmer.ino  con l'Arduino IDE, scegli
+     la scheda ESP32-P4, compila e programma. Partira' una procedura
+     automatica per la programmazione dell'ESP32-C6 (il Bluetooth).
+
+  7. Lancia installa_partizione_15mb.bat (Windows) o
+     bash installa_partizione_15mb.sh (Mac/Linux): aggiunge all'IDE la
+     partizione "GALAGONE 15MB". Chiudi l'IDE prima di lanciarlo.
+
+  8. Apri  GALAGONE\GALAGONE.ino  con l'Arduino IDE e compila con:
+        Scheda ....... ESP32P4 Dev Module
+        Flash Size ... 16MB (128Mb)
+        Partition .... GALAGONE 15MB (15MB APP, no SPIFFS)
+        PSRAM ........ Enabled
+        USB Mode ..... Hardware CDC and JTAG
+     Le altre voci restano al loro default.
+
+     ATTENZIONE: il punto 4 NON e' facoltativo. In questo pacchetto gli
+     header che nascono dalle ROM non ci sono affatto - li scrive prepara.
+     Finche' non l'hai lanciato almeno una volta il progetto NON COMPILA:
+     l'IDE dira' che non trova dei file .h. Non e' un pacchetto rotto, e'
+     che quei file li devi generare tu dalle tue zip.
+
+
+COSA FA prepara
+---------------
+Fa girare i convertitori: da ogni zip tira fuori gli header .h che il
+firmware si aspetta e li mette al loro posto dentro GALAGONE\, e i file per
+la microSD dentro DA COPIARE SU SD\. Alla fine ti dice cosa e' andato bene e
+cosa manca.
+
+  "zip mancante"     ->  quel gioco non ce l'hai. Nessun problema: al suo
+                         posto viene messo un SEGNAPOSTO, il progetto
+                         COMPILA lo stesso e quel gioco semplicemente non
+                         parte. Quando trovi la zip, rimettila in ROMS\ e
+                         rilancia prepara: puoi rilanciarlo quante volte
+                         vuoi.
+
+  "ERRORE"           ->  quello va guardato. Il dettaglio completo finisce
+                         in prepara_errori.txt.
+
+
+SENZA FINESTRA
+--------------
+  prepara.bat --terminale                 tutto, nel terminale
+  prepara.bat --terminale galaga          solo i convertitori di galaga
+  prepara.bat --terminale --senza-video   tutto SALVO i laserdisc. Da usare
+                                          ogni volta che aggiungi una zip
+                                          nuova: i video sono gia' fatti.
+  prepara.bat --terminale --elenco        dice solo cosa manca
+  prepara.bat --terminale --prova         la PROVA: non scrive niente nel
+                                          progetto, dice se Prepara andra'
+                                          bene. Errori interi in
+                                          prova_errori.txt
+  (su Mac e Linux: bash prepara.sh --terminale ...)
+
+  PROVA RAPIDA DEI LASERDISC, prima di impegnare una notte:
+      python CONVERTITORI\build_laserdisc.py --prova
+  Fa due clip per gioco e ti dice se ffmpeg e i pacchetti sono a posto. La
+  SD che ne esce NON e' giocabile: poi cancella le cartelle dl\ ace\ dl2\ di
+  DA COPIARE SU SD\ e lancia prepara per davvero.
+
+
+COSA C'E' GIA' DENTRO, E NON DEVI RIGENERARE
+--------------------------------------------
+  - tutto il codice: i giochi, i menu, i core delle CPU emulate, lo sketch
+    che programma il C6
+  - i loghi, le copertine dei giochi, gli sfondi dei menu e la schermata di
+    avvio (in CONVERTITORI\arte_sd\ quelli per la microSD)
+  - dl_scenes.h e cliff_scenes.h, cioe' gli script di gioco di Dragon's Lair
+    e Cliff Hanger: vengono da DirkSimple, che e' open source
+  - i dati del C-chip di Operation Wolf e Rainbow Islands: vengono dal
+    sorgente di MAME, non dalle ROM
+  - i campioni audio digitalizzati (Donkey Kong, Galaga, Space Invaders, le
+    esplosioni di Xevious, il "crunch" di Nibbler): sono registrazioni, non
+    si ricavano da nessuna zip
+  - le patch di Gyruss e Xevious: correzioni che nella ROM non ci sono e
+    senza le quali quei due giochi escono con la grafica sbagliata
+  - la backup RAM di Metal Slug 2 e Metal Slug 3, in CONVERTITORI\neogeo_sram\.
+    Senza, il gioco NON PARTE: la protezione SNK trova la memoria vergine e
+    si ferma su "ORIGINAL SNK BOARDS ONLY". Non sta in nessuna zip.
+  - alcune piccole TABELLE DI COLORE (le tavolozze di 1942, di Xevious e di
+    qualche altro gioco): vengono dalle PROM dei cabinati, ma i colori del
+    GALAGONE non si ricavano da li' con una formula, quindi viaggiano gia'
+    fatte.
+
+
+COSA NON C'E' DENTRO, E PERCHE'
+-------------------------------
+  Questo pacchetto NON contiene un byte di ROM dei giochi. Gli header che
+  nascono dalle ROM NON CI SONO: li scrive prepara, dalle tue zip. Nel
+  pacchetto ne resta solo la forma vuota, in CONVERTITORI\SEGNAPOSTO\ -
+  serve a prepara per far compilare il progetto anche quando una zip non
+  ce l'hai (quel gioco poi non parte).
+  Non ci sono nemmeno i video dei laserdisc ne' i file per la microSD:
+  ROMS\, VIDEO\ e DA COPIARE SU SD\ sono vuote, con dentro un elenco di
+  cosa serve.
+
+
+SE QUALCOSA NON TORNA
+---------------------
+  - un convertitore dice che non trova un file di ROM dentro la zip: la tua
+    zip e' di un set diverso da quello che si aspetta. Serve quel set li'.
+  - un gioco sul GALAGONE dice "MANCA/ERRATO <file>": quel file sulla
+    scheda non e' quello giusto. Rilancia prepara e ricopia la cartella di
+    quel gioco.
+  - per chiedere aiuto manda i file in log\ e prepara_errori.txt.

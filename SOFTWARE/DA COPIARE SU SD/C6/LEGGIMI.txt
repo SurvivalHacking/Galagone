@@ -1,0 +1,21 @@
+C6_BLE_Bridge_V2 — IMMAGINE UNICA PER /C6/firmware.bin
+======================================================
+firmware.bin e' l'unione dei quattro pezzi del bridge in un'unica immagine
+che parte da 0x0, nel formato che la voce PROGRAMMAZIONE ESP32C6 scrive
+direttamente (modo "file unico").
+
+  0x000000 - 0x0051EF   bootloader      20.976 byte
+  (riempito con 0xFF)
+  0x008000 - 0x008BFF   partizioni       3.072 byte
+  (riempito con 0xFF)
+  0x00E000 - 0x00FFFF   boot_app0        8.192 byte
+  0x010000 - 0x165F5F   applicazione 1.400.672 byte
+
+  totale 1.466.208 byte   MD5 f3bd15cdd2390947f537fd8a8cc88991
+
+USO
+  Copiare questo file sulla microSD come  /C6/firmware.bin
+  (se nella cartella /C6 ci sono anche i quattro pezzi, il file unico vince).
+
+Per tornare a programmare dai quattro pezzi, basta cancellare o rinominare
+/C6/firmware.bin.
