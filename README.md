@@ -11,7 +11,7 @@
 ![Display](https://img.shields.io/badge/display-7%22%201024x600%20MIPI--DSI-green)
 ![Core](https://img.shields.io/badge/Arduino%20core%20esp32-3.3.8-red)
 
-<img width="3461" height="1887" alt="GALAGINI" src="https://github.com/user-attachments/assets/a6abda95-2c0a-4d88-9530-fa97cf6fe616" />
+
 <img width="1928" height="2160" alt="Vert" src="https://github.com/user-attachments/assets/b4d092bd-b32e-4ec5-adaf-ee8388c0702c" /> <img width="1109" height="1272" alt="OR" src="https://github.com/user-attachments/assets/ede6a36c-665c-4de4-b2dd-6083675b24f9" />
 
 </div>
@@ -165,15 +165,6 @@ Il firmware va nella cartella **`/C6`** della microSD, in uno di questi due form
 ```
 Sono i file che Arduino IDE esporta da C6_BLE_Bridge_V2 con *Sketch → Esporta binario compilato*. **Non** usare il file `..._merged.bin`. Per aggiornare il bridge basta sostituirli sulla card, senza toccare GALAGONE.
 
-**Cablaggio** (tre fili, gli stessi del programmatore stand-alone):
-
-| ESP32-C6 | | ESP32-P4 |
-|---|:-:|---|
-| pad TXD (GPIO16) | → | GPIO33 *(c'è già, è `BT_RX_PIN`)* |
-| pad RXD (GPIO17) | ← | GPIO32 |
-| pad IO9 | ← | GPIO20 *(può restare collegato)* |
-| EN | ← | GPIO54 *(già collegato sulla scheda)* |
-
 Prima di scrivere, la console confronta gli MD5: se il C6 ha già quel firmware, non riscrive niente. Alla fine si riavvia da sola.
 
 ---
@@ -190,7 +181,7 @@ Prima di scrivere, la console confronta gli MD5: se il C6 ha già quel firmware,
 ## La famiglia
 
 <div align="center">
-<img src="images/GALAGINI.jpg" width="90%" alt="GALAGONE insieme agli altri progetti">
+<img width="3461" height="1887" alt="GALAGINI" src="https://github.com/user-attachments/assets/a6abda95-2c0a-4d88-9530-fa97cf6fe616" />
 </div>
 
 ---
