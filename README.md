@@ -114,37 +114,55 @@ I Piedini di gomma ovviamente vanno fatti in TPU.
 
 ## Firmware
 
-### Requisiti di Arduino IDE
+Il firmware **non si compila così com'è**: i giochi hanno bisogno dei dati delle ROM, convertiti nel formato che si aspetta il GALAGONE. La procedura completa è questa:
 
-| Voce | Valore |
-|---|---|
-| Core | **esp32** di Espressif, versione **3.3.8** |
-| Scheda | **ESP32P4 Dev Module** |
-| Flash Size | **16MB (128Mb)** |
-| Partition Scheme | **GALAGONE 15MB (15MB APP, no SPIFFS)** |
-| PSRAM | **Enabled** |
-| USB Mode | **Hardware CDC and JTAG** |
+1. **Preparazione con Galagone Maker**: dalle tue ROM e dai tuoi pacchetti Daphne genera gli header del firmware e i file della microSD
+2. **microSD**: copia i file generati su una scheda FAT32
+3. **ESP32-C6**: carica il firmware del bridge Bluetooth
+4. **Partizione**: installa lo schema "GALAGONE 15MB" nell'Arduino IDE
+5. **Compilazione**: apri `GALAGONE/GALAGONE.ino` e carica
 
-Le altre voci restano al valore predefinito.
+### 1. Preparazione: Galagone Maker
 
-<!-- TODO: spiegare dove si trova e come si installa lo schema di partizione "GALAGONE 15MB" -->
+**Galagone Maker** è uno strumento con interfaccia grafica, uguale su Windows, Mac e Linux. Prende le tue ROM MAME e i tuoi pacchetti Daphne e li trasforma nei file che servono al firmware:
 
-### Scegliere il pannello LCD (schede V1 / V2)
+- gli **header** dentro `GALAGONE/`, per i giochi che hanno la ROM in flash
+- i file della **microSD**, per i giochi che leggono la ROM dalla scheda, il Neo Geo e i quattro laserdisc
 
-Dai lotti 2026, Guition monta sulla JC1060P470C un LCD diverso, sempre dietro lo stesso controller **JD9165**. Cambiano la sequenza di inizializzazione, i timing video e il pin di reset (**GPIO 0** invece di **27**). Se la configurazione è sbagliata, lo schermo mostra righe colorate oppure resta nero.
+È l'adattamento al GALAGONE dello *Spinnerino Maker* di Alessandro Porcheddu. Le istruzioni dettagliate sono nel suo README; qui sotto c'è il riassunto.
 
-Da fuori le due schede sono identiche e il software non riesce a distinguerle. Quella nuova ha la sigla **"V2"** sull'etichetta posteriore.
+**Metti i tuoi file nelle cartelle giuste**
 
-- **Per cambiare variante:** tieni premuti **COIN + START** mentre accendi. La scelta si inverte, viene salvata e resta valida anche dopo lo spegnimento e dopo un nuovo caricamento del firmware. Il Monitor seriale (115200 baud) dice sempre quale pannello è in uso.
-- **In alternativa:** in `esp_lcd_jd9165.h` metti `JD9165_FORZA_VARIANTE` a `1` (pannello vecchio) o a `2` (nuovo). Così il meccanismo viene saltato del tutto. Vedi `pannello_cfg.h`.
+| Cosa | Dove | Note |
+|---|---|---|
+| ROM MAME, una zip per gioco | `ROMS/` | Col nome di MAME (`galaga.zip`, `dkong.zip`...). L'elenco è in `ROMS/LEGGIMI.txt` |
+| Pacchetti Daphne + `dl2_319.bin` | `VIDEO/` | Facoltativi. L'elenco è in `VIDEO/LEGGIMI.txt` |
+| Giochi PC Engine (`.pce`) | `ROMS/PC ENGINE/` | Facoltativi. Il nome del file diventa il nome nel menu |
+| Giochi NES (`.nes`) | `ROMS/NES/` | Facoltativi. Nel menu compare il nome senza le parti tra parentesi |
 
-### MicroSD
+Non servono tutte le zip: il gioco che manca non parte, ma il progetto si compila lo stesso grazie a un header segnaposto vuoto.
 
-La scheda va formattata in **FAT32**. Le ROM NEO GEO e NES e i dati laserdisc si leggono da lì. Senza microSD il resto del mobile funziona comunque.
+**Avvia lo strumento**
 
-<!-- TODO: descrivere la struttura delle cartelle attesa sulla microSD -->
+- **Windows**: doppio clic su `prepara.bat`
+- **Mac e Linux**: nel Terminale, `bash prepara.sh`
 
----
+La prima volta ci mette un paio di minuti: scarica un Python portatile con Pillow e NumPy dentro la sua cartella. Non installa niente sul sistema.
+
+**Premi Prova, poi Prepara**
+
+- **Prova** controlla in pochi minuti, senza toccare niente, che tutto andrà bene. Se in fondo compare **PROVA SUPERATA**, si può procedere.
+- **Prepara** fa la conversione vera. I laserdisc vengono convertiti per ultimi e possono richiedere molto tempo. Se i video li hai già fatti, spunta **Salta i laserdisc** oppure usa `prepara_senza_laserdisc`.
+
+Servono le zip **esattamente del set MAME atteso**. Il firmware non è MAME: ogni gioco ha un emulatore scritto a mano e ogni convertitore conosce un solo set. Non si possono aggiungere giochi semplicemente aggiungendo zip.
+
+### 2. MicroSD
+
+La scheda va formattata in **FAT32**. Galagone Maker mette tutto in `DA COPIARE SU SD/`, e dalla sua finestra può anche formattare la scheda (etichetta `GALAGONE`) e copiarci i file. In alternativa copia a mano il contenuto della cartella nella radice della scheda.
+
+Per aggiungere giochi PC Engine o NES in un secondo momento non serve rifare la preparazione: copia i `.pce` nella cartella `roms` della microSD e i `.nes` nella cartella `nes`.
+
+Senza microSD il resto del mobile funziona comunque; mancano solo i giochi che leggono da lì.
 
 ## ESP32-C6: gamepad Bluetooth e WiFi
 
