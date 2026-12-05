@@ -11,6 +11,7 @@
 ![Display](https://img.shields.io/badge/display-7%22%201024x600%20MIPI--DSI-green)
 ![Core](https://img.shields.io/badge/Arduino%20core%20esp32-3.3.8-red)
 
+<img width="3461" height="1887" alt="GALAGINI" src="https://github.com/user-attachments/assets/a6abda95-2c0a-4d88-9530-fa97cf6fe616" />
 <img width="1928" height="2160" alt="Vert" src="https://github.com/user-attachments/assets/b4d092bd-b32e-4ec5-adaf-ee8388c0702c" /> <img width="1109" height="1272" alt="OR" src="https://github.com/user-attachments/assets/ede6a36c-665c-4de4-b2dd-6083675b24f9" />
 
 </div>
@@ -19,7 +20,7 @@
 
 ## Cos'è
 
-GALAGONE è un piccolo cabinato arcade stampato in 3D. Lo fa funzionare una sola scheda **GUITION JC1060P470C**, che monta un ESP32-P4, un ESP32-C6 e un display 7" da 1024×600.
+GALAGONE è un piccolo cabinato arcade stampato in 3D. Lo fa funzionare una sola scheda **GUITION JC1060P470C**, che monta un ESP32-P4, un ESP32-C6 e un display 7" da 1024×600. Evoluzione neaturale del Galagino e dello Spinnerino.
 
 Lo schermo poggia su un **pannello motorizzato** che ruota di 90°. Con i giochi orizzontali resta in orizzontale; quando si lancia uno shoot'em up verticale, il motore lo gira da solo in verticale. Si gioca con joystick, pulsanti Sanwa e una manopola (encoder EC11) per i giochi a spinner. In più si può collegare un gamepad Bluetooth.
 
