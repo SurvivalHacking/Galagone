@@ -200,8 +200,7 @@ Prima di scrivere, la console confronta gli MD5: se il C6 ha già quel firmware,
 ---
 
 ## Software v1.0 (17 novembre 2026)
-
-- Prima release
+**Prima release
 
 ---
 
