@@ -193,4 +193,10 @@ Prima di scrivere, la console confronta gli MD5: se il C6 ha già quel firmware,
 
 ## Licenza
 
-<!-- TODO: indicare la licenza del progetto (es. MIT, GPL-3.0, CC BY-NC-SA per i file 3D) e quelle degli emulatori inclusi -->
+Questo progetto è distribuito con licenza
+**Creative Commons – Attribuzione – Non Commerciale 4.0 Internazionale (CC BY-NC 4.0)**.
+
+Puoi condividerlo e modificarlo liberamente, **citando l’autore**
+(Davide Gatti / [survivalhacking](https://github.com/survivalhacking)) e **senza scopi commerciali**.
+
+🔗 [https://creativecommons.org/licenses/by-nc/4.0/](https://creativecommons.org/licenses/by-nc/4.0/)
