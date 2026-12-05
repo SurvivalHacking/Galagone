@@ -108,9 +108,17 @@ Il cablaggio, in breve:
 
 ### Stampa 3D
 
-Tutti i pezzi da stampare in 3D sono da farsi nei colori che meglio preferite, in PLA, tranne tutta la parte relativa agli ingranaggi o comunque parti meccaniche sollecitate che vanno fatte in ABS con risoluzione 0.16mm.
-I Piedini di gomma ovviamente vanno fatti in TPU.
+Tutti i pezzi da stampare in 3D sono da farsi nei colori che meglio preferite, in PLA
+
+Tutta la parte relativa agli ingranaggi o comunque parti meccaniche sollecitate che vanno fatte in ABS con risoluzione 0.16mm.
 <img width="1105" height="1038" alt="Screenshot 2026-12-05 alle 23 06 40" src="https://github.com/user-attachments/assets/4c8d7147-a320-43d7-bc6b-e47a3188ff65" />
+
+Le parti per la modifica del joystick anche loro vanno fatte in ABS con risluzione normale da 0.20mm
+<img width="804" height="351" alt="Screenshot 2026-12-05 alle 23 20 52" src="https://github.com/user-attachments/assets/38a9fad1-fbab-4585-bec4-4d77642f99a4" />
+
+I Piedini di gomma ovviamente vanno fatti in TPU.
+<img width="293" height="238" alt="Screenshot 2026-12-05 alle 23 21 26" src="https://github.com/user-attachments/assets/6d90cd66-4c40-4fdf-acb9-650299ac288e" />
+
 
 ---
 
