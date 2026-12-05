@@ -106,7 +106,8 @@ Il cablaggio, in breve:
 
 ### Stampa 3D
 
-<!-- TODO: aggiungere link ai file STL / MakerWorld / Printables, materiali consigliati e note di stampa -->
+Tutti i file per la stampa 3D sono da farsi nei colori che meglio preferite, in PLA, tranne tutta la parte relativa agli ingranaggi o comunque parti meccaniche sollecitate che vanno fatte in ABS con risoluzione 0.16mm
+<img width="1105" height="1038" alt="Screenshot 2026-12-05 alle 23 06 40" src="https://github.com/user-attachments/assets/4c8d7147-a320-43d7-bc6b-e47a3188ff65" />
 
 ---
 
