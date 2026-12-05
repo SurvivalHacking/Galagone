@@ -11,9 +11,7 @@
 ![Display](https://img.shields.io/badge/display-7%22%201024x600%20MIPI--DSI-green)
 ![Core](https://img.shields.io/badge/Arduino%20core%20esp32-3.3.8-red)
 
-<img width="1673" height="2160" alt="Vert1" src="https://github.com/user-attachments/assets/d145118b-3411-4d34-826c-7b162aaed6db" />
-<img width="1674" height="2053" alt="Orizz1" src="https://github.com/user-attachments/assets/a11e1557-c5d5-424f-9f12-8b48078df71c" />
-
+<img width="1928" height="2160" alt="Vert" src="https://github.com/user-attachments/assets/b4d092bd-b32e-4ec5-adaf-ee8388c0702c" /> <img width="1109" height="1272" alt="OR" src="https://github.com/user-attachments/assets/ede6a36c-665c-4de4-b2dd-6083675b24f9" />
 
 </div>
 
@@ -26,7 +24,8 @@ GALAGONE è un piccolo cabinato arcade stampato in 3D. Lo fa funzionare una sola
 Lo schermo poggia su un **pannello motorizzato** che ruota di 90°. Con i giochi orizzontali resta in orizzontale; quando si lancia uno shoot'em up verticale, il motore lo gira da solo in verticale. Si gioca con joystick, pulsanti Sanwa e una manopola (encoder EC11) per i giochi a spinner. In più si può collegare un gamepad Bluetooth.
 
 <div align="center">
-<img src="images/OR.jpg" width="45%" alt="Menu GIOCHI ARCADE"> <img src="images/Vert.jpg" width="45%" alt="Fantasy in verticale">
+<img width="1673" height="2160" alt="Vert1" src="https://github.com/user-attachments/assets/d145118b-3411-4d34-826c-7b162aaed6db" /> <img width="1674" height="2053" alt="Orizz1" src="https://github.com/user-attachments/assets/a11e1557-c5d5-424f-9f12-8b48078df71c" />
+
 </div>
 
 ## Cosa fa girare
