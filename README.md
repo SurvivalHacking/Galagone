@@ -94,6 +94,9 @@ Il menu di avvio comprende anche:
 
 Lo schema pratico completo è in [`schema_elettrico_Galagone.pdf`](schema_elettrico_Galagone.pdf). Ha due pagine, una per ciascuna delle **due versioni del modulo MCP23017** che si trovano in commercio. Le due versioni hanno i pin disposti in modo diverso, quindi segui la pagina che corrisponde al modulo che hai.
 
+<img width="2255" height="1600" alt="Screenshot 2026-12-05 alle 22 56 38" src="https://github.com/user-attachments/assets/922db091-09e0-4c2e-add6-b0ab10dd6673" />
+<img width="2258" height="1594" alt="Screenshot 2026-12-05 alle 22 56 53" src="https://github.com/user-attachments/assets/5a233ef7-3010-458d-833b-256bd637e44f" />
+
 Il cablaggio, in breve:
 
 - **Display e scheda**: due spine USB-C maschio entrano nelle porte USB-C della JC1060P470C. Il connettore a pettine della scheda porta fuori I2C, i finecorsa (SWITCHES) e le fasi del motore (PHASE); l'altoparlante si collega al suo JST.
