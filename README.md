@@ -11,7 +11,9 @@
 ![Display](https://img.shields.io/badge/display-7%22%201024x600%20MIPI--DSI-green)
 ![Core](https://img.shields.io/badge/Arduino%20core%20esp32-3.3.8-red)
 
-<img src="images/Orizz1.jpg" width="48%" alt="GALAGONE con lo schermo orizzontale"> <img src="images/Vert1.jpg" width="42.5%" alt="GALAGONE con lo schermo verticale">
+<img width="1673" height="2160" alt="Vert1" src="https://github.com/user-attachments/assets/d145118b-3411-4d34-826c-7b162aaed6db" />
+<img width="1674" height="2053" alt="Orizz1" src="https://github.com/user-attachments/assets/a11e1557-c5d5-424f-9f12-8b48078df71c" />
+
 
 </div>
 
