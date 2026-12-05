@@ -5,6 +5,7 @@
 **Mobile arcade da tavolo con schermo che ruota da solo, basato su ESP32-P4**
 
 *Un progetto di **Marco Prunca** e **Davide Gatti** — [Survival Hacking](https://www.survivalhacking.it)*
+
 🎬 **Video del progetto:** [DG028 - Galagone: Il cabinato arcade con schermo che ruota da solo !](https://youtu.be/mdvo5AykCnc)
 
 ![Versione](https://img.shields.io/badge/firmware-v1.0-orange)
