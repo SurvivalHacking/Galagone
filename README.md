@@ -91,6 +91,8 @@ Il menu di avvio comprende anche:
 
 *Alcuni link sono link affiliati: se compri da lì, sostieni il progetto senza spendere di più.*
 
+---
+
 ### Schema elettrico
 
 Lo schema pratico completo è in [`schema_elettrico_Galagone.pdf`](schema_elettrico_Galagone.pdf). Ha due pagine, una per ciascuna delle **due versioni del modulo MCP23017** che si trovano in commercio. Le due versioni hanno i pin disposti in modo diverso, quindi segui la pagina che corrisponde al modulo che hai.
@@ -189,12 +191,9 @@ Prima di scrivere, la console confronta gli MD5: se il C6 ha già quel firmware,
 
 ---
 
-## Novità della v1.1 (13 novembre 2026)
+## Software v1.0 (17 novembre 2026)
 
-- Supporto alle **due varianti di pannello** della JC1060P470C (V1 e V2)
-- Niente più lampo azzurro all'accensione: il framebuffer viene azzerato prima di accendere la retroilluminazione
-- Musica di benvenuto più bassa (`SPLASH_VOL_PCT` in `chooser.cpp`)
-- Nuova voce **IMPOSTAZIONI → PROGRAMMA ESP32C6**
+- Prima release
 
 ---
 
