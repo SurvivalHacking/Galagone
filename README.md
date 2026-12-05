@@ -181,6 +181,9 @@ Prima di scrivere, la console confronta gli MD5: se il C6 ha già quel firmware,
 ---
 
 ## La famiglia
+SPINNERINO: https://youtu.be/w0VBSTasEfM
+GALAGINO: https://youtu.be/Nz3LRrY3Ukw
+SPINNERINO+: https://youtu.be/VE9SN8RUckk
 
 <div align="center">
 <img width="3461" height="1887" alt="GALAGINI" src="https://github.com/user-attachments/assets/a6abda95-2c0a-4d88-9530-fa97cf6fe616" />
