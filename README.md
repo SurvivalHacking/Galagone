@@ -87,7 +87,7 @@ Il menu di avvio comprende anche:
 | Espansore I/O **MCP23017** | [link](https://link.amazon/B02HHQQAh) | [link](https://s.click.aliexpress.com/e/_c4LjWfab) |
 | Connettore USB 2.0 (USB-A) | [link](https://link.amazon/B06Dj2UPv) | [link](https://s.click.aliexpress.com/e/_c3B6D2WB) |
 | Pulsanti **Sanwa 24 mm** | [link](https://link.amazon/B0dYB1wFA) | [link](https://s.click.aliexpress.com/e/_c35FPzEb) |
-| Motore passo-passo **28BYJ-48 + driver ULN2003** | [link](https://link.amazon/B08DazVHP) | [link](https://s.click.aliexpress.com/e/_c30aZ4ll) |
+| Motore passo-passo **28BYJ-48 + driver ULN2003** | [link](https://link.amazon/B08DazVHP) | [link](https://s.click.aliexpress.com/e/_c3IKTcs9) |
 | Joystick | [link](https://link.amazon/B04DQfMoL) | [link](https://s.click.aliexpress.com/e/_c3IKjEtz) |
 | Assortimento viti M3 / M2 | [link (M3)](https://link.amazon/B0h1pxr9C) | [link (M2)](https://s.click.aliexpress.com/e/_c4pKjORt) |
 | Microswitch con leva piegata (fine corsa, ×2) | [link](https://link.amazon/B0eJsK6WE) | [link](https://s.click.aliexpress.com/e/_c31xmxMX) |
