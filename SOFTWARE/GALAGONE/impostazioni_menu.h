@@ -64,6 +64,6 @@
 // resterebbe quella vecchia.
 // ============================================================================
 #define SW_VERSIONE  "1.1"
-#define SW_DATA      "04/11/2026"
+#define SW_DATA      "19/12/2026"
 
 void impostazioni_menu_start(void);

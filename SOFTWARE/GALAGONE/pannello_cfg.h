@@ -22,6 +22,8 @@
 //
 // Alla prima accensione vale il PANNELLO VECCHIO, cioe' il comportamento
 // originale di GALAGONE: chi ha la scheda vecchia non deve fare niente.
+// Compilando per la scheda V3 (Chip Variant "v3.00 or newer") alla prima
+// accensione vale invece il PANNELLO NUOVO, quello montato sulla V3.
 // ============================================================================
 #include "esp_lcd_jd9165.h"
 

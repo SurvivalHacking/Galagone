@@ -10,11 +10,19 @@
 #define NVS_SPAZIO   "display"
 #define NVS_CHIAVE   "variante"
 
+// Pannello usato finche' nella scheda non c'e' scritto niente. La GUITION V3
+// (chip rev 3.x, "Chip Variant: v3.00 or newer") monta il pannello NUOVO.
+#if CONFIG_ESP32P4_SELECTS_REV_LESS_V3
+#define VARIANTE_PREDEFINITA JD9165_PANNELLO_VECCHIO
+#else
+#define VARIANTE_PREDEFINITA JD9165_PANNELLO_NUOVO
+#endif
+
 jd9165_variante_t pannello_variante_salvata(void)
 {
     Preferences p;
-    if (!p.begin(NVS_SPAZIO, true)) return JD9165_PANNELLO_VECCHIO;
-    int v = p.getInt(NVS_CHIAVE, (int)JD9165_PANNELLO_VECCHIO);
+    if (!p.begin(NVS_SPAZIO, true)) return VARIANTE_PREDEFINITA;
+    int v = p.getInt(NVS_CHIAVE, (int)VARIANTE_PREDEFINITA);
     p.end();
     return (v == (int)JD9165_PANNELLO_NUOVO) ? JD9165_PANNELLO_NUOVO
                                              : JD9165_PANNELLO_VECCHIO;

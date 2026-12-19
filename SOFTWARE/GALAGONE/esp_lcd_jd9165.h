@@ -19,6 +19,7 @@
 #pragma once
 
 #include <stdint.h>
+#include "sdkconfig.h"
 #include "soc/soc_caps.h"
 
 #if SOC_MIPI_DSI_SUPPORTED
@@ -90,11 +91,22 @@ esp_err_t esp_lcd_new_panel_jd9165(const esp_lcd_panel_io_handle_t io, const esp
 
 /* ------------------------------------------------------------------- bus/IO */
 
+/* Clock di riferimento del PHY MIPI: dipende dalla revisione del chip ESP32-P4.
+ * In Arduino IDE la sceglie il menu "Chip Variant":
+ *   "Before v3.00"   -> schede V1/V2 (chip rev 1.x): PLL_F20M, come sempre
+ *   "v3.00 or newer" -> scheda V3 (chip rev 3.x): quarzo XTAL. Li' PLL_F20M
+ *                       non e' ammesso e il firmware si blocca all'avvio. */
+#if CONFIG_ESP32P4_SELECTS_REV_LESS_V3
+#define GALAGONE_DSI_PHY_CLK MIPI_DSI_PHY_CLK_SRC_DEFAULT
+#else
+#define GALAGONE_DSI_PHY_CLK MIPI_DSI_PHY_PLLREF_CLK_SRC_DEFAULT
+#endif
+
 #define JD9165_PANEL_BUS_DSI_2CH_CONFIG()                \
     {                                                    \
         .bus_id = 0,                                     \
         .num_data_lanes = 2,                             \
-        .phy_clk_src = MIPI_DSI_PHY_CLK_SRC_DEFAULT,     \
+        .phy_clk_src = GALAGONE_DSI_PHY_CLK,             \
         .lane_bit_rate_mbps = 750,                       \
     }
 

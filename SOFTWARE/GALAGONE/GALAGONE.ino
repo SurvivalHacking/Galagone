@@ -2,25 +2,13 @@
 // GALAGONE — mobile arcade su GUITION JC1060P470C (ESP32-P4 + ESP32-C6)
 //
 //   Progetto di Marco Prunca e Davide Gatti SH
-//   Versione 1.1 — 13 novembre 2026
+//   Versione 1.0 — 13 novembre 2026 - Prima versione
+//   Versione 1.1 — 19 dicembre 2026 - Aggiunto supporto per i nuovi moduli guidino V3
 //
 // Emulatori: PC Engine / TurboGrafx-16, NEO GEO, NES, laserdisc (Dragon's Lair,
 // Space Ace), giochi arcade orizzontali, shoot'em up verticali e giochi a
 // manopola. Display 7" MIPI-DSI 1024x600 montato su un pannello motorizzato che
 // ruota di 90 gradi per i giochi verticali.
-//
-// ============================ NOVITA' DI QUESTA VERSIONE ====================
-//
-//   - Supporto ai DUE pannelli della JC1060P470C. Dai lotti 2026 Guition monta
-//     un LCD diverso dietro lo stesso controller JD9165: cambiano la sequenza di
-//     inizializzazione, i timing video e il pin di reset (GPIO 0 invece di 27).
-//     Con la configurazione sbagliata lo schermo mostra righe colorate o resta
-//     nero. Vedi "SCELTA DEL PANNELLO" qui sotto.
-//   - Niente piu' lampo azzurro all'accensione: il framebuffer viene azzerato
-//     prima di accendere la retroilluminazione.
-//   - Musica di benvenuto piu' bassa (SPLASH_VOL_PCT in chooser.cpp).
-//   - Nuova voce IMPOSTAZIONI: PROGRAMMA ESP32C6, che riscrive il
-//     firmware del gamepad Bluetooth leggendolo dalla microSD.
 //
 // ============================ REQUISITI IDE =================================
 //
@@ -34,10 +22,12 @@
 //
 // ============================ SCELTA DEL PANNELLO ===========================
 //
-//   Le due versioni di scheda sono identiche all'esterno e NON si distinguono
-//   via software, percio' la scelta si fa una volta sola e resta in memoria.
+//   Le tre versioni di modulo sono identiche all'esterno e NON si distinguono
+//   via software, perciò è necessario intervenire diversamente.
 //
-//   Sulla scheda nuova si riconosce la sigla "V2" sull'etichetta posteriore.
+//   Esistono due moduli il "V1" e il "V2" che montano il chip ESP32P4 di vecchia
+//   generazione < 3.0.  Per compilare correttamente è necessario nei tools
+//   selezionare il Chip Variant: Before v3.00 
 //
 //   PER CAMBIARE: si tengono premuti COIN e START mentre la scheda si accende.
 //   La scelta si inverte, viene salvata e vale da subito, anche dopo
@@ -46,6 +36,10 @@
 //
 //   In alternativa, in esp_lcd_jd9165.h: JD9165_FORZA_VARIANTE a 1 (pannello
 //   vecchio) o 2 (nuovo) salta del tutto il meccanismo. Vedi pannello_cfg.h.
+//
+//   Esiste un nuovo modulo "V3" che monta il chip ESP32P4 di nuova generazione
+//   > 3.0. Per compilare correttamente è necessario nei tools selezionare il
+//   Chip Variant: v3.00 or newer 
 //
 // ============================ PROGRAMMAZIONE DELL'ESP32-C6 ==================
 //
