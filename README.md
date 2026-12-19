@@ -211,7 +211,6 @@ La scelta si inverte, viene salvata e vale da subito, anche dopo spegnimenti e n
 In alternativa, in esp_lcd_jd9165.h: JD9165_FORZA_VARIANTE a 1 (pannello vecchio) o 2 (nuovo) salta del tutto il meccanismo. Vedi pannello_cfg.h.
 Esiste un nuovo modulo "V3" che monta il chip ESP32P4 di nuova generazione > 3.0. Per compilare correttamente è necessario nei tools selezionare il Chip Variant: v3.00 or newer 
 
-
 ## ESP32-C6: gamepad Bluetooth e WiFi
 
 Il gamepad Bluetooth e il WiFi passano dall'ESP32-C6 montato sulla scheda, che ha un suo firmware (**C6_BLE_Bridge_V2**). GALAGONE riesce a riprogrammarlo da solo: si va in **IMPOSTAZIONI → PROGRAMMA ESP32C6**, senza PC, senza esptool e senza caricare un secondo programma sul P4.
@@ -455,6 +454,27 @@ The card must be formatted **FAT32**. Galagone Maker puts everything in `DA COPI
 To add PC Engine or NES games later you don't need to redo the preparation: copy the `.pce` files into the `roms` folder of the microSD and the `.nes` files into the `nes` folder.
 
 Without a microSD the rest of the cabinet still works; only the games that read from it are missing.
+
+### 3.0 Compilation
+## IDE REQUIREMENTS
+- Core: Espressif "esp32", version 3.3.8
+- Board: "ESP32P4 Dev Module"
+- Flash Size: "16MB (128Mb)"
+- Partition: "GALAGONE 15MB (15MB APP, no SPIFFS)"
+- PSRAM: "Enabled"
+- USB Mode: Hardware CDC and JTAG
+- All other settings remain at their default values.
+
+### PANEL SELECTION
+The three module versions are externally identical and CANNOT be distinguished via software, so different procedures are required.
+There are two modules, "V1" and "V2", which feature an older-generation ESP32P4 chip (< 3.0). To compile correctly, you must select the following option under Tools: Chip Variant: Before v3.00
+
+TO SWITCH: Hold down COIN and START while powering on the board.
+The selection is toggled, saved, and takes effect immediately. It remains valid even after powering the board off and uploading new firmware.
+The Serial Monitor (115200 baud) always reports which panel is currently in use.
+
+Alternatively, in esp_lcd_jd9165.h, set JD9165_FORZA_VARIANTE to 1 (old panel) or 2 (new panel) to completely bypass this mechanism. See pannello_cfg.h.
+A new module, "V3", is also available. It features a new-generation ESP32P4 chip (> 3.0). To compile correctly, you must select the following option under Tools: Chip Variant: v3.00 or newer
 
 ## ESP32-C6: Bluetooth gamepad and WiFi
 
