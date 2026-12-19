@@ -214,9 +214,9 @@ Prima di scrivere, la console confronta gli MD5: se il C6 ha già quel firmware,
 
 ---
 
-## Software v1.0 (17 novembre 2026)
-
-**Prima release**
+## Software
+**v1.0 (17 novembre 2026) - Prima Release
+**V1.1 (19 dicembre 2026) - Aggiunto supporto per pannelli V3
 
 ---
 
@@ -458,9 +458,9 @@ Before writing, the console compares the MD5 checksums: if the C6 already has th
 
 ---
 
-## Software v1.0 (November 17, 2026)
-
-**First release**
+## Software
+**v1.0 (17 november 2026) - Prima Release
+**V1.1 (19 dicember 2026) - Add support for V3 guition panels
 
 ---
 
