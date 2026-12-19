@@ -203,12 +203,13 @@ Senza microSD il resto del mobile funziona comunque; mancano solo i giochi che l
 ### SCELTA DEL PANNELLO
 Le tre versioni di modulo sono identiche all'esterno e NON si distinguono via software, perciò è necessario intervenire diversamente.
 
-Esistono due moduli il "V1" e il "V2" che montano il chip ESP32P4 di vecchia generazione < 3.0.  Per compilare correttamente è necessario nei tools selezionare il Chip Variant: Before v3.00 
+Esistono i moduli "V1" e "V2" che montano il chip ESP32P4 di vecchia generazione < 3.0.  Per compilare correttamente è necessario nei tools selezionare il Chip Variant: Before v3.00 
 
 PER CAMBIARE: si tengono premuti COIN e START mentre la scheda si accende.
 La scelta si inverte, viene salvata e vale da subito, anche dopo spegnimenti e nuovi caricamenti del firmware. Il Monitor seriale (115200) dice sempre quale pannello e' in uso.
 
 In alternativa, in esp_lcd_jd9165.h: JD9165_FORZA_VARIANTE a 1 (pannello vecchio) o 2 (nuovo) salta del tutto il meccanismo. Vedi pannello_cfg.h.
+
 Esiste un nuovo modulo "V3" che monta il chip ESP32P4 di nuova generazione > 3.0. Per compilare correttamente è necessario nei tools selezionare il Chip Variant: v3.00 or newer 
 
 ## ESP32-C6: gamepad Bluetooth e WiFi
@@ -467,13 +468,14 @@ Without a microSD the rest of the cabinet still works; only the games that read 
 
 ### PANEL SELECTION
 The three module versions are externally identical and CANNOT be distinguished via software, so different procedures are required.
-There are two modules, "V1" and "V2", which feature an older-generation ESP32P4 chip (< 3.0). To compile correctly, you must select the following option under Tools: Chip Variant: Before v3.00
+There are modules, "V1" and "V2", which feature an older-generation ESP32P4 chip (< 3.0). To compile correctly, you must select the following option under Tools: Chip Variant: Before v3.00
 
 TO SWITCH: Hold down COIN and START while powering on the board.
 The selection is toggled, saved, and takes effect immediately. It remains valid even after powering the board off and uploading new firmware.
 The Serial Monitor (115200 baud) always reports which panel is currently in use.
 
 Alternatively, in esp_lcd_jd9165.h, set JD9165_FORZA_VARIANTE to 1 (old panel) or 2 (new panel) to completely bypass this mechanism. See pannello_cfg.h.
+
 A new module, "V3", is also available. It features a new-generation ESP32P4 chip (> 3.0). To compile correctly, you must select the following option under Tools: Chip Variant: v3.00 or newer
 
 ## ESP32-C6: Bluetooth gamepad and WiFi
