@@ -189,6 +189,27 @@ Per aggiungere giochi PC Engine o NES in un secondo momento non serve rifare la 
 
 Senza microSD il resto del mobile funziona comunque; mancano solo i giochi che leggono da lì.
 
+### 3.0 Compilazione
+## REQUISITI IDE 
+**Core ......... "esp32" di Espressif, versione 3.3.8
+**Scheda ....... "ESP32P4 Dev Module"
+**Flash Size ... "16MB (128Mb)"
+**Partition .... "GALAGONE 15MB (15MB APP, no SPIFFS)"
+**PSRAM ........ "Enabled"
+**USB Mode......  Hardware CDC and JTAG
+**Le altre voci restano al loro default.
+### SCELTA DEL PANNELLO
+Le tre versioni di modulo sono identiche all'esterno e NON si distinguono via software, perciò è necessario intervenire diversamente.
+
+Esistono due moduli il "V1" e il "V2" che montano il chip ESP32P4 di vecchia generazione < 3.0.  Per compilare correttamente è necessario nei tools selezionare il Chip Variant: Before v3.00 
+
+PER CAMBIARE: si tengono premuti COIN e START mentre la scheda si accende.
+La scelta si inverte, viene salvata e vale da subito, anche dopo spegnimenti e nuovi caricamenti del firmware. Il Monitor seriale (115200) dice sempre quale pannello e' in uso.
+
+In alternativa, in esp_lcd_jd9165.h: JD9165_FORZA_VARIANTE a 1 (pannello vecchio) o 2 (nuovo) salta del tutto il meccanismo. Vedi pannello_cfg.h.
+Esiste un nuovo modulo "V3" che monta il chip ESP32P4 di nuova generazione > 3.0. Per compilare correttamente è necessario nei tools selezionare il Chip Variant: v3.00 or newer 
+
+
 ## ESP32-C6: gamepad Bluetooth e WiFi
 
 Il gamepad Bluetooth e il WiFi passano dall'ESP32-C6 montato sulla scheda, che ha un suo firmware (**C6_BLE_Bridge_V2**). GALAGONE riesce a riprogrammarlo da solo: si va in **IMPOSTAZIONI → PROGRAMMA ESP32C6**, senza PC, senza esptool e senza caricare un secondo programma sul P4.
