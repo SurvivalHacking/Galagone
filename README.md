@@ -192,12 +192,12 @@ Senza microSD il resto del mobile funziona comunque; mancano solo i giochi che l
 ### 3.0 Compilazione
 ## REQUISITI IDE 
 
-- Core ......... "esp32" di Espressif, versione 3.3.8
-- Scheda ....... "ESP32P4 Dev Module"
-- Flash Size ... "16MB (128Mb)"
-- Partition .... "GALAGONE 15MB (15MB APP, no SPIFFS)"
-- PSRAM ........ "Enabled"
-- USB Mode......  Hardware CDC and JTAG
+- Core: "esp32" di Espressif, versione 3.3.8
+- Scheda: "ESP32P4 Dev Module"
+- Flash Size: "16MB (128Mb)"
+- Partition: "GALAGONE 15MB (15MB APP, no SPIFFS)"
+- PSRAM: "Enabled"
+- USB Mode:  Hardware CDC and JTAG
 - Le altre voci restano al loro default.
 
 ### SCELTA DEL PANNELLO
